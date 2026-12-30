@@ -32,10 +32,11 @@ It works with every integration that exposes a status sensor: **Elegoo, Bambu La
 
 ## Installation
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *3D Printer Card* and install it.
-If it is not in the catalog yet, use **Add from link** with `https://github.com/airox2001/printer-3d-card` (type: Dashboard).
+The card is not in the default Marketplace / HACS catalog yet, so add it from its link:
 
-**HACS (2026.10 and older):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/printer-3d-card`, category **Dashboard**, then install *3D Printer Card*.
+**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace → **Add from link**, paste `https://github.com/airox2001/printer-3d-card` (type: Dashboard), then install *3D Printer Card*.
+
+**HACS (2026.10 and older):** HACS → ⋮ → **Custom repositories** → `https://github.com/airox2001/printer-3d-card`, category **Dashboard**, then install *3D Printer Card*.
 
 **Manual:** copy `printer-3d-card.js` to `/config/www/` and add the resource `/local/printer-3d-card.js` (JavaScript module) in Settings → Dashboards → Resources.
 
@@ -83,8 +84,8 @@ lang: en
 | `light` | auto | Chamber light (`light` or `switch`) |
 | `pause`, `resume`, `stop` | auto | `button` entities of the printer |
 | `switch` | none | Smart plug of the printer (when it is off, the card shows the printer off) |
-| `power` | none | Power sensor of the plug (W or kW) |
-| `energy` | none | Energy sensor of the plug: the card shows today's kWh |
+| `power` | none | Power sensor of the plug (W, kW or MW) |
+| `energy` | none | Energy sensor of the plug (Wh, kWh or MWh): the card shows today's kWh |
 | `price` | none | Price per kWh: a number or a sensor / `input_number`, to show the cost |
 | `hot_above` | `50` | Temperature above which the "hot" badge is shown |
 
@@ -133,10 +134,11 @@ card_mod:
 ## Good to know
 
 - Nothing to configure for most Elegoo, Bambu Lab, OctoPrint, Moonraker and PrusaLink setups beyond `entity`; if some value is missing, set its key by hand.
-- The buttons call the entities you give (or find); a button without an entity is not shown. Cancel needs a second tap to confirm.
+- The buttons call the entities you give (or find); a button without an entity is not shown. Every button needs a second tap within 3 seconds (*Tap again to confirm*): the second tap sends the command chosen at the first one, and if that entity changes state in between the confirmation is cancelled.
 - With `switch` set, a plug that is off turns the card to "off"; the plug button switches it on again.
-- The fonts (Orbitron, Rajdhani, Righteous) come from Google Fonts. Without internet the card uses the system fonts.
+- The fonts (Orbitron, Rajdhani, Righteous) are embedded in the file: no request to Google Fonts or any other server (see *Fonts*).
 - The card has no dependencies and does not send data anywhere.
+- If the status sensor (`entity`) does not exist in Home Assistant (a typo, a renamed entity), the card says **Entity not found: <id>** (*Entità non trovata* in Italian) and recovers by itself when the entity appears.
 
 ---
 
@@ -148,7 +150,8 @@ Funziona con ogni integrazione che ha un sensore di stato: **Elegoo, Bambu Lab, 
 **Cosa mostra:** stampante animata, stato, avanzamento in %, tempo rimanente e ora di fine, temperature di ugello, piatto e camera,
 strato corrente, tasti luce / pausa / riprendi / annulla, presa smart con kWh di oggi e costo.
 
-**Installazione:** Impostazioni → Marketplace, cerca *3D Printer Card*. Con HACS: Repository personalizzati, categoria **Dashboard**.
+**Installazione:** la scheda non è ancora nel catalogo, quindi si aggiunge dal suo link: Impostazioni → Marketplace → **Add from link** (aggiungi da link) con `https://github.com/airox2001/printer-3d-card` (tipo: Dashboard).
+Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
 A mano: copia `printer-3d-card.js` in `/config/www/` e aggiungi la risorsa `/local/printer-3d-card.js` (modulo JavaScript).
 
 **Configurazione:** per provarla senza stampante:
@@ -160,6 +163,11 @@ demo: true
 
 Con la stampante basta `entity` (il sensore di stato): gli altri sensori li cerca da sola. Le scritte sono in italiano; con `lang: en` diventano in inglese.
 
+## Fonts
+
+The card works fully offline: it makes no request to Google Fonts or any other server.
+The Orbitron, Rajdhani and Righteous fonts (latin subset) are embedded in `printer-3d-card.js`. They are licensed under the SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
+
 ## License
 
-MIT
+MIT for the code ([LICENSE](LICENSE)), SIL Open Font License 1.1 for the fonts ([OFL.txt](OFL.txt)).
