@@ -1,7 +1,7 @@
 /* 3D Printer Card — animated 3D printer for Home Assistant. Works with any integration that exposes a status sensor
  * (Elegoo, Bambu Lab, OctoPrint, Moonraker/Klipper, PrusaLink...): progress, temperatures, layers, time left, light,
  * pause/resume/cancel buttons, smart plug with today's kWh and cost. Styles: futuristic, industrial, sport, retro. */
-const P3C_VERSION = "1.0.1";
+const P3C_VERSION = "1.0.2";
 // Fonts embedded in the file (no network request): Orbitron (variable, 400-900), Rajdhani 500/700 and Righteous 400, latin subset, woff2 as served by Google Fonts.
 // Orbitron: Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), Reserved Font Name "Orbitron".
 // Rajdhani: Copyright (c) 2014, Indian Type Foundry. Righteous: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI), Reserved Font Name "Righteous".
@@ -70,6 +70,9 @@ const P3C_S = {
 
 const p2=n=>String(n).padStart(2,'0');
 const p3Esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Cost in the Home Assistant currency (hass.config.currency, ISO 4217 code); EUR when it is missing or not a valid code */
+const p3Money=(v,cur,en)=>{ const c=typeof cur==='string'&&/^[A-Za-z]{3}$/.test(cur.trim())?cur.trim().toUpperCase():'EUR';
+  try{ return new Intl.NumberFormat(en?'en':'it',{style:'currency',currency:c}).format(v).replace(/[\u00a0\u202f]/g,' '); }catch(e){ return v.toFixed(2)+' '+c; } };
 /* units: energy to kWh (Wh, kWh, MWh), power to W (W, kW, MW) */
 const p3Em=u=>u==='Wh'?1e-3:u==='MWh'?1e3:1,p3Wm=u=>u==='kW'?1e3:u==='MW'?1e6:1;
 const p3Has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -487,7 +490,7 @@ ${B.length?`<div class="bts${hasArm?' ar':''}">${B.map(b=>`<button class="bt${b.
       if(i==='noz') [b,s]=tt(R.noz,R.nt); else if(i==='bed') [b,s]=tt(R.bed,R.bt); else if(i==='cha') b=dg(R.ch);
       else if(i==='lay'){ b=R.tot>0&&R.lay!=null&&ph!=='idle'&&ph!=='off'?Math.round(R.lay)+'<i>/ '+Math.round(R.tot)+'</i>':'—'; s=R.ch!=null?T.cham+' '+dg(R.ch):''; }
       else if(i==='en'){ const w=R.w!=null?Math.round(R.w)+' W':'';
-        if((c.energy||c.demo)&&R.td!=null){ b=dec(R.td,R.td<10?2:1)+'<i>kWh</i>'; s=[pr!=null?(en?'€'+dec(R.td*pr,2):dec(R.td*pr,2)+' €'):'',w].filter(Boolean).join(' · '); }
+        if((c.energy||c.demo)&&R.td!=null){ b=dec(R.td,R.td<10?2:1)+'<i>kWh</i>'; s=[pr!=null?p3Esc(p3Money(R.td*pr,this._h&&this._h.config&&this._h.config.currency,en)):'',w].filter(Boolean).join(' · '); }
         else if(R.w!=null) b=Math.round(R.w)+'<i>W</i>'; }
       set('v_'+i,b); set('v_'+i+'2',s); }
     /* drawing */

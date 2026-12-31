@@ -32,11 +32,10 @@ It works with every integration that exposes a status sensor: **Elegoo, Bambu La
 
 ## Installation
 
-The card is not in the default Marketplace / HACS catalog yet, so add it from its link:
+Search for **3D Printer Card** in HACS / Marketplace and install it:
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace → **Add from link**, paste `https://github.com/airox2001/printer-3d-card` (type: Dashboard), then install *3D Printer Card*.
-
-**HACS (2026.10 and older):** HACS → ⋮ → **Custom repositories** → `https://github.com/airox2001/printer-3d-card`, category **Dashboard**, then install *3D Printer Card*.
+- **Home Assistant 2026.11 and newer:** Settings → Marketplace, search for *3D Printer Card*, install it.
+- **HACS (Home Assistant 2026.10 and older):** HACS → search for *3D Printer Card*, download it.
 
 **Manual:** copy `printer-3d-card.js` to `/config/www/` and add the resource `/local/printer-3d-card.js` (JavaScript module) in Settings → Dashboards → Resources.
 
@@ -86,7 +85,7 @@ lang: en
 | `switch` | none | Smart plug of the printer (when it is off, the card shows the printer off) |
 | `power` | none | Power sensor of the plug (W, kW or MW) |
 | `energy` | none | Energy sensor of the plug (Wh, kWh or MWh): the card shows today's kWh |
-| `price` | none | Price per kWh: a number or a sensor / `input_number`, to show the cost |
+| `price` | none | Price per kWh: a number or a sensor / `input_number`, to show the cost, in the currency set in Home Assistant (Settings → System → General; € if none is set) |
 | `hot_above` | `50` | Temperature above which the "hot" badge is shown |
 
 "auto" means the card looks for entities with the same prefix as the status sensor, as most integrations name them
@@ -138,7 +137,7 @@ card_mod:
 - With `switch` set, a plug that is off turns the card to "off"; the plug button switches it on again.
 - The fonts (Orbitron, Rajdhani, Righteous) are embedded in the file: no request to Google Fonts or any other server (see *Fonts*).
 - The card has no dependencies and does not send data anywhere.
-- If the status sensor (`entity`) does not exist in Home Assistant (a typo, a renamed entity), the card says **Entity not found: <id>** (*Entità non trovata* in Italian) and recovers by itself when the entity appears.
+- If the status sensor (`entity`) does not exist in Home Assistant (a typo, a renamed entity), the card says `Entity not found: <id>` (*Entità non trovata* in Italian) and recovers by itself when the entity appears.
 
 ---
 
@@ -148,10 +147,10 @@ Scheda animata per Home Assistant per qualsiasi **stampante 3D**, in **quattro s
 Funziona con ogni integrazione che ha un sensore di stato: **Elegoo, Bambu Lab, OctoPrint, Moonraker / Klipper, PrusaLink** e altre.
 
 **Cosa mostra:** stampante animata, stato, avanzamento in %, tempo rimanente e ora di fine, temperature di ugello, piatto e camera,
-strato corrente, tasti luce / pausa / riprendi / annulla, presa smart con kWh di oggi e costo.
+strato corrente, tasti luce / pausa / riprendi / annulla, presa smart con kWh di oggi e costo (nella valuta impostata in Home Assistant).
 
-**Installazione:** la scheda non è ancora nel catalogo, quindi si aggiunge dal suo link: Impostazioni → Marketplace → **Add from link** (aggiungi da link) con `https://github.com/airox2001/printer-3d-card` (tipo: Dashboard).
-Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
+**Installazione:** cerca **3D Printer Card** in HACS / Marketplace e installala
+(Home Assistant 2026.11 e successivi: Impostazioni → Marketplace; Home Assistant 2026.10 e precedenti: HACS → cerca → scarica).
 A mano: copia `printer-3d-card.js` in `/config/www/` e aggiungi la risorsa `/local/printer-3d-card.js` (modulo JavaScript).
 
 **Configurazione:** per provarla senza stampante:
